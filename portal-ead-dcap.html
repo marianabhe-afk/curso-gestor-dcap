@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trilha de Capacitação - Gestor(a) | DCAP</title>
+<meta name="claude:search" content="Portal de ensino a distância (EAD) no estilo Moodle para a Trilha de Capacitação de Gestores da DCAP, com 7 módulos, glossário, checklists, cenários, vídeos, progresso e certificado de conclusão. Tem Modo Edição com botões ✎ Editar por bloco (capa, módulo, aula), exportar/importar JSON e Baixar HTML atualizado para publicação.">
+<style>
+:root{--bg:#f3f5f9;--c:#fff;--t:#1b2540;--m:#66728c;--p:#12356e;--a:#f2b705;--ok:#1e9e5a;--b:#dde3ee;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--t)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;height:54px;background:var(--p);color:#fff;display:flex;align-items:center;gap:6px;padding:0 14px}
+header .brand{font-weight:700;font-size:17px;margin-right:12px;letter-spacing:.2px}
+header .brand small{font-weight:400;opacity:.8;margin-left:6px}
+header nav{display:flex;gap:2px;flex:1}
+header button{background:none;border:0;color:#fff;padding:8px 12px;border-radius:8px}
+header button:hover,header button.on{background:rgba(255,255,255,.16)}
+header .ed{border:1px solid rgba(255,255,255,.5)}
+.edit header .ed{background:var(--a);color:#222;border-color:var(--a);font-weight:600}
+.bar{background:#fff7d6;border-bottom:1px solid #ecd37a;padding:8px 16px;display:none;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.edit .bar{display:flex}
+.bar button{border:1px solid #c9a100;background:#fff;border-radius:8px;padding:5px 10px}
+.bar button.pub{background:var(--p);color:#fff;border-color:var(--p);font-weight:600}
+.wrap{display:flex;min-height:calc(100vh - 54px)}
+aside{width:290px;flex:none;background:var(--c);border-right:1px solid var(--b);padding:12px;overflow:auto;position:sticky;top:54px;height:calc(100vh - 54px)}
+.side-off aside{display:none}
+aside h4{margin:2px 4px 10px;color:var(--m);font-weight:600;font-size:13px}
+.im{border-radius:8px;margin-bottom:4px}
+.im>button{width:100%;text-align:left;background:none;border:0;padding:8px;display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;color:var(--t);border-radius:8px}
+.im>button:hover{background:var(--bg)}
+.im .pc{margin-left:auto;font-size:11px;color:var(--m);font-weight:500}
+.im ul{list-style:none;margin:0 0 6px;padding:0 0 0 12px}
+.im li button{width:100%;text-align:left;background:none;border:0;padding:5px 8px;font-size:12.5px;color:var(--t);border-radius:6px;display:flex;gap:7px}
+.im li button:hover{background:var(--bg)}
+.im li.cur button{background:#e8effb;font-weight:600}
+.st{color:#aab3c5;flex:none}.st.d{color:var(--ok)}
+main{flex:1;padding:22px;min-width:0}
+.in{max-width:980px;margin:0 auto}
+.crumb{font-size:12px;color:var(--m);margin-bottom:6px}
+.crumb a{color:var(--p);cursor:pointer}
+h1{font-size:26px;margin:0 0 4px;line-height:1.2}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--b);margin:10px 0 18px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;color:var(--m);font-weight:600}
+.tabs button.on{color:var(--p);border-color:var(--p)}
+.card{background:var(--c);border:1px solid var(--b);border-radius:var(--r);padding:18px;margin-bottom:18px}
+.hero{height:230px;border-radius:var(--r);background:linear-gradient(120deg,#12356e,#2f80ed 60%,#7fd1ff);display:flex;align-items:center;padding:30px;color:#fff;font-size:32px;font-weight:800;line-height:1.1;margin:10px 0}
+.banner{width:100%;max-height:300px;object-fit:cover;border-radius:var(--r);display:block;margin:10px 0}
+.items{margin-top:12px;border-top:1px solid var(--b)}
+.row{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--b)}
+.row .n{flex:1}
+.rowh{display:flex;align-items:center;gap:10px}
+.done{border:1px solid var(--b);background:#fff;color:var(--m);border-radius:6px;padding:3px 12px;font-size:12px;font-weight:700}
+.done.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:18px}
+.mc{position:relative;background:var(--c);border:1px solid var(--b);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.mc:hover{border-color:var(--p)}
+.cov{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff}
+.cov img{width:100%;height:100%;object-fit:cover}
+.mc .tx{padding:12px;flex:1}
+.mc b{display:block;font-size:14px;line-height:1.3;margin-bottom:8px}
+.pb{height:7px;border-radius:5px;background:var(--b);overflow:hidden}
+.pb i{display:block;height:100%;background:var(--ok)}
+.pt{font-size:11.5px;color:var(--m);margin-top:4px}
+.lay{display:grid;grid-template-columns:230px 1fr;gap:16px}
+.ll button{display:flex;gap:8px;width:100%;text-align:left;background:var(--c);border:1px solid var(--b);border-radius:8px;padding:9px 10px;margin-bottom:6px;font-size:13px}
+.ll button.cur{border-color:var(--p);background:#e8effb;font-weight:600}
+video,.card img.im2{max-width:100%;border-radius:8px;background:#000;display:block;margin:10px 0}
+.ph{background:var(--bg);border:2px dashed var(--b);border-radius:8px;padding:30px;text-align:center;color:var(--m);margin:10px 0}
+.pre{white-space:pre-wrap}
+.ce{white-space:pre-wrap}
+.edit .ce{outline:1px dashed #c9a100;background:#fffdf0;padding:2px 4px;border-radius:4px;min-height:1.4em}
+.edbox{display:flex;background:#fffdf0;border:1px dashed #c9a100;border-radius:8px;padding:10px;margin:10px 0;font-size:13px;gap:8px;flex-wrap:wrap;align-items:center}
+.edbox input[type=text],.edbox select,.edbox textarea{border:1px solid var(--b);border-radius:6px;padding:5px 8px}
+.edbox input[type=text]{flex:1;min-width:180px}
+.edbox textarea{width:100%;min-height:90px}
+.edbox button,.sm{border:1px solid var(--b);background:#fff;border-radius:6px;padding:4px 9px}
+.edbox label.sm{cursor:pointer}
+.edonly{display:none}.edit .edonly{display:inline-block}
+.edbtn{display:none;border:1px solid #c9a100;background:#fff7d6;color:#5c4600;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.edit .edbtn{display:inline-block}
+.edbtn.on{background:var(--a);color:#222}
+.mc .edbtn{position:absolute;top:6px;right:6px;z-index:2}
+.gl{padding:9px 0;border-bottom:1px solid var(--b)}.gl b{color:var(--p)}
+.sb{width:100%;padding:10px 12px;border:1px solid var(--b);border-radius:8px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--b);background:#fff;border-radius:8px;padding:10px;margin:6px 0}
+.opt.ok{border-color:var(--ok);background:#e7f7ee}.opt.no{border-color:#d33;background:#fdeaea}
+.ck{display:flex;gap:8px;padding:6px 0}
+textarea.ans{width:100%;min-height:110px;border:1px solid var(--b);border-radius:8px;padding:10px}
+.pri{background:var(--p);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600}
+.pri[disabled]{opacity:.45;cursor:not-allowed}
+.stars button{background:none;border:0;font-size:26px;color:#c9cfdb;padding:0 2px}.stars button.on{color:var(--a)}
+.cert{border:8px double var(--p);background:#fff;padding:50px 30px;text-align:center;border-radius:6px}
+.cert h2{font-size:34px;margin:0 0 18px;color:var(--p);font-family:Georgia,serif}
+.cert .nm{font-size:30px;font-family:Georgia,serif;border-bottom:2px solid var(--a);display:inline-block;padding:0 24px;margin:12px 0}
+.cert input{font:inherit;font-size:28px;font-family:Georgia,serif;text-align:center;border:0;border-bottom:2px solid var(--a);background:none;width:80%;max-width:480px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 6px;border-bottom:1px solid var(--b);text-align:left;font-size:14px}
+@media(max-width:820px){aside{position:fixed;z-index:15;top:54px;height:calc(100vh - 54px);box-shadow:4px 0 16px rgba(0,0,0,.15)}.lay{grid-template-columns:1fr}.hero{font-size:24px;height:180px}}
+@media print{header,aside,.tabs,.noprint,.bar,.edbtn,.edbox{display:none!important}.wrap{display:block}main{padding:0}}
+@media(prefers-reduced-motion:no-preference){.pb i{transition:width .4s}}
+</style>
+<!-- Dados publicados do curso (preenchido pelo botão "Baixar HTML atualizado"). Vazio = curso padrão. -->
+<script id="course-data" type="application/json"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const K='dcapEAD',$=s=>document.querySelector(s),U=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(t,type,text,items,src)=>({id:U(),t,type,text:text||'',items:items||'',src:src||'',done:false});
+const GR=['#12356e,#2f80ed','#0f9d8a,#6fd3b5','#e8590c,#ffb347','#7b3fe4,#b794f6','#d6336c,#ff8fab','#2b8a3e,#8ce99a','#b8860b,#ffe066'];
+const def=()=>({title:'Trilha de Capacitação - Gestor(a) | DCAP',banner:'',
+welcomeT:'👋 Boas-vindas à Trilha de Capacitação - Gestor(a)',
+welcome:'Esta trilha apoia quem lidera pessoas na DCAP: do primeiro dia como gestor(a) às boas práticas do dia a dia. Percorra os 7 módulos no seu ritmo, marque cada atividade como concluída e emita o certificado ao chegar a 100%.',
+user:'',hours:40,rating:0,comments:[],
+start:[{t:'Leia a apresentação da trilha',done:false},{t:'Veja os avisos importantes',done:false},{t:'Conheça o fórum de dúvidas',done:false}],
+mods:[
+{icon:'👋',t:'Módulo 1 | Boas-vindas',img:'',intro:'Conheça a trilha, assista à mensagem da diretoria e organize seus estudos.',lessons:[
+L('Apresentação da trilha','texto','Objetivos, público e como a trilha funciona.\n\nEdite este texto no Modo Edição.'),
+L('Vídeo de boas-vindas da diretoria','video','Mensagem da diretoria aos novos gestores.','','./midia/videos/boas-vindas.mp4'),
+L('Mapa e guia de estudos','texto','Sugestão de ordem: Glossário → Cursos → Cartilha → Primeira Liderança → Vídeos → Aplicação.')]},
+{icon:'📖',t:'Módulo 2 | Mini Glossário',img:'',intro:'Consulta rápida aos principais termos de gestão e liderança.',lessons:[
+L('Glossário de gestão e liderança','glossario','Digite para buscar um termo.','Feedback|Retorno claro e respeitoso sobre desempenho ou comportamento, para orientar a evolução.\nDelegação|Atribuir tarefa e autoridade necessária a alguém, mantendo o acompanhamento.\nOKR|Método de metas com objetivos ambiciosos e resultados-chave mensuráveis.\nPDI|Plano de Desenvolvimento Individual: ações para desenvolver competências.\nLiderança situacional|Adaptar o estilo de liderança à maturidade da pessoa e da tarefa.\nOne a one|Conversa individual periódica entre gestor(a) e membro da equipe.')]},
+{icon:'🎓',t:'Módulo 3 | Cursos da Trilha',img:'',intro:'Aulas sobre liderança e resultados. Registre os comprovantes de conclusão.',lessons:[
+L('Aula: Liderança e resultados','video','Cole o caminho do vídeo ou envie do computador.'),
+L('Aula: Gestão de equipes','video','Descrição da aula.'),
+L('Comprovantes de conclusão','comprovante','Anexe o certificado de cada curso concluído.')]},
+{icon:'✅',t:'Módulo 4 | Cartilha de Boas Práticas',img:'',intro:'Orientações práticas, checklists e materiais de consulta.',lessons:[
+L('Orientações práticas','texto','1. Alinhe expectativas logo no início.\n2. Dê feedback com frequência.\n3. Registre combinados.'),
+L('Checklist da reunião de equipe','checklist','','Definir pauta e objetivo\nEnviar convite com antecedência\nRegistrar decisões e responsáveis\nEnviar resumo após a reunião'),
+L('Checklist de feedback','checklist','','Descrever fatos, não julgamentos\nOuvir a perspectiva da pessoa\nCombinar próximos passos')]},
+{icon:'🌱',t:'Módulo 5 | Primeira Liderança',img:'',intro:'Cenários e desafios de quem assume uma equipe pela primeira vez.',lessons:[
+L('Cenário: ex-colega agora é sua equipe','cenario','Você foi promovido(a) e lidera antigos colegas. Um deles questiona suas decisões na frente de todos. O que fazer?','Responder na hora, mostrando quem manda\nIgnorar e esperar passar\n*Conversar em particular, ouvir e reforçar os combinados\nPedir a outra pessoa para resolver'),
+L('Cenário: prazo apertado','cenario','Faltam dois dias para uma entrega e a equipe está sobrecarregada.','Assumir tudo sozinho(a)\n*Repriorizar, negociar escopo e distribuir tarefas com clareza\nCobrar mais horas da equipe')]},
+{icon:'🎬',t:'Módulo 6 | Vídeos de Gestores',img:'',intro:'Relatos curtos de gestores e boas práticas.',lessons:[
+L('Relato 1','video','Gestor(a) da área.'),L('Relato 2','video','Gestor(a) da área.'),L('Relato 3','video','Gestor(a) da área.')]},
+{icon:'🏁',t:'Módulo 7 | Aplicação, Encerramento e Certificação',img:'',intro:'Aplique o aprendizado em um caso e finalize a trilha.',lessons:[
+L('Estudo de caso','caso','Descreva o caso aqui. Ex.: sua equipe perdeu duas pessoas e a demanda aumentou. Que plano de ação você adotaria nos primeiros 30 dias?'),
+L('Encerramento','texto','Parabéns pela dedicação! Ao concluir 100% das atividades, o certificado fica disponível na aba Certificado.')]}
+]});
+
+/* ---------- Normalização e publicação (dados embutidos) ---------- */
+function norm(o){const d=def();o=Object.assign({},d,o||{});
+ o.start=Array.isArray(o.start)?o.start:d.start;o.comments=Array.isArray(o.comments)?o.comments:[];
+ o.mods=(Array.isArray(o.mods)?o.mods:d.mods).map(m=>({icon:'📘',t:'Módulo',img:'',intro:'',...m,lessons:(Array.isArray(m.lessons)?m.lessons:[]).map(l=>({id:U(),t:'Aula',type:'texto',text:'',items:'',src:'',done:false,...l,src:String((l&&l.src)||''),items:String((l&&l.items)||'')}))}));
+ o.mods.forEach(m=>{m.img=String(m.img||'')});o.banner=String(o.banner||'');return o}
+function carry(n,loc){ // preserva progresso do aluno ao receber nova versão publicada
+ const old={};(loc.mods||[]).forEach(m=>(m.lessons||[]).forEach(l=>old[l.id]=l));
+ n.mods.forEach(m=>m.lessons.forEach(l=>{const o=old[l.id];if(o)['done','chk','pick','ans','proofs'].forEach(k=>{if(o[k]!==undefined)l[k]=o[k]})}));
+ n.start.forEach((s,i)=>{const o=(loc.start||[])[i];if(o&&o.t===s.t)s.done=!!o.done});
+ n.rating=loc.rating||0;n.comments=loc.comments||[];n.user=loc.user||''}
+let EMB=null;try{const t=document.getElementById('course-data').textContent.trim();if(t)EMB=JSON.parse(t)}catch(e){EMB=null}
+let S,LOC=null;try{LOC=JSON.parse(localStorage.getItem(K))}catch(e){LOC=null}
+if(EMB&&Array.isArray(EMB.mods)){
+ if(LOC&&LOC.ver===EMB.ver)S=norm(LOC);
+ else{S=norm(JSON.parse(JSON.stringify(EMB)));if(LOC&&LOC.mods)carry(S,LOC)}
+}else S=norm(LOC&&LOC.mods?LOC:def());
+
+let V={tab:'curso',m:null,l:0},EDIT=false,ALL=false,EB=null,SIDE=true,OPEN={},blobs={};
+const say=(m,ms=4500)=>{let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1b2540;color:#fff;padding:10px 16px;border-radius:8px;z-index:99;max-width:90%';document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,ms)};
+const ask=(m,fn)=>{const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:98;display:flex;align-items:center;justify-content:center;padding:16px';o.innerHTML='<div class="card" style="max-width:380px;margin:0"><p></p><button class="pri" data-y>Confirmar</button> <button class="sm" data-n>Cancelar</button></div>';o.querySelector('p').textContent=m;o.onclick=e=>{if(e.target.dataset.y!==undefined){o.remove();fn()}else if(e.target.dataset.n!==undefined||e.target==o)o.remove()};document.body.appendChild(o)};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){say('Não foi possível salvar neste navegador (armazenamento cheio ou bloqueado). Use imagens menores e exporte o curso (.json) ou baixe o HTML atualizado.',7000)}};
+const get=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+const set=(p,v)=>{const a=p.split('.'),k=a.pop();a.reduce((o,x)=>o[x],S)[k]=v};
+const on=k=>EDIT&&(ALL||EB===k);
+const E=(p,v,tag='div',cls='',k='cover')=>on(k)?`<${tag} class="ce ${cls}" contenteditable data-e="${p}">${esc(v)}</${tag}>`:`<${tag} class="pre ${cls}">${esc(v)}</${tag}>`;
+const edBtn=k=>`<button class="edbtn ${EB===k&&!ALL?'on':''}" data-a="eb" data-b="${k}">✎ Editar</button>`;
+const all=()=>[...S.start,...S.mods.flatMap(m=>m.lessons)];
+const pr=a=>a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0;
+const total=()=>pr(all());
+
+/* ---------- Download universal ---------- */
+async function dl(name,data,mime){
+ try{if(window.claude&&window.claude.use){const dw=await window.claude.use('downloads');if(dw){await dw.save({filename:name,data});return true}}}
+ catch(x){if(x&&x.code=='declined')return false}
+ const u=URL.createObjectURL(new Blob([data],{type:mime||'application/octet-stream'})),a=document.createElement('a');
+ a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);return true}
+function clean(){const o=JSON.parse(JSON.stringify(S));
+ o.user='';o.rating=0;o.comments=[];o.start.forEach(s=>s.done=false);
+ o.mods.forEach(m=>m.lessons.forEach(l=>{l.done=false;delete l.chk;delete l.pick;delete l.ans;delete l.proofs}));return o}
+async function exportJSON(){const o=clean();if(EMB)o.ver=EMB.ver;
+ if(await dl('curso-dcap.json',JSON.stringify(o,null,1),'application/json'))say('Curso exportado (.json), sem progresso nem respostas de teste.')}
+async function publishHTML(){
+ const miss=[];S.mods.forEach(m=>m.lessons.forEach(l=>{if(l.type=='video'&&!l.src&&blobs[l.id])miss.push(l.t)}));
+ const o=clean();o.ver=Date.now().toString(36);
+ const c=document.documentElement.cloneNode(true);
+ const app=c.querySelector('#app');app.innerHTML='';app.removeAttribute('class');
+ c.querySelectorAll('#toast').forEach(x=>x.remove());
+ let ds=c.querySelector('#course-data');
+ if(!ds){ds=document.createElement('script');ds.id='course-data';ds.type='application/json';c.querySelector('head').appendChild(ds)}
+ ds.textContent=JSON.stringify(o).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
+ const ok=await dl('portal-ead-dcap.html','<!DOCTYPE html>\n'+c.outerHTML,'text/html');
+ if(!ok)return;
+ S.ver=o.ver;save();
+ say(miss.length?`HTML baixado, mas ${miss.length} vídeo(s) enviado(s) do computador NÃO foram incluídos (${miss.join(', ')}). Coloque-os em ./midia/videos/ e informe o caminho no campo da aula.`:'HTML baixado! Suba este arquivo junto com a pasta ./midia/ no site publicado.',miss.length?12000:7000)}
+
+function render(){
+ $('#app').className=(EDIT?'edit ':'')+(SIDE?'':'side-off');
+ $('#app').innerHTML=hdr()+bar()+`<div class="wrap">${side()}<main><div class="in">${main()}</div></main></div>`;
+}
+const hdr=()=>`<header><button data-a="side" title="Menu do curso">☰</button><div class="brand">DCAP<small>| Ensino a Distância</small></div>
+<nav><button data-a="home">Início</button><button data-a="course" class="${V.tab=='curso'&&V.m!=null?'on':''}">Meu Curso</button><button data-a="tab" data-v="prog">Progresso</button></nav>
+<button class="ed" data-a="edit">${EDIT?'✎ Modo Edição: ligado':'✎ Modo Edição'}</button></header>`;
+const bar=()=>`<div class="bar"><b>Modo Edição:</b> use o botão <b>✎ Editar</b> na capa, no módulo ou na aula para abrir só aquele bloco. Alterações ficam salvas neste navegador.
+<button data-a="all">${ALL?'☑':'☐'} Editar tudo de uma vez</button>
+<button data-a="export">⬇ Exportar Curso (.json)</button><label><button onclick="this.nextElementSibling.click()">⬆ Importar Curso (.json)</button><input type="file" accept=".json,application/json" hidden data-imp></label>
+<button class="pub" data-a="html">💾 Baixar HTML atualizado</button>
+<button data-a="reset">Restaurar padrão</button></div>`;
+function side(){
+ return `<aside><h4>Menu do curso</h4>`+S.mods.map((m,i)=>{
+  const op=OPEN[i]||V.m===i;
+  return `<div class="im"><button data-a="tog" data-i="${i}"><span>${m.icon}</span><span>${esc(m.t.split('|').pop().trim())}</span><span class="pc">${pr(m.lessons)}%</span></button>`+
+  (op?`<ul>${m.lessons.map((l,j)=>`<li class="${V.m===i&&V.l===j?'cur':''}"><button data-a="go" data-i="${i}" data-j="${j}"><span class="st ${l.done?'d':''}">${l.done?'✔':'○'}</span><span>${esc(l.t)}</span></button></li>`).join('')}</ul>`:'')+`</div>`}).join('')+`</aside>`;
+}
+const tabs=()=>`<div class="tabs">${[['curso','Curso'],['prog','Notas / Progresso'],['cert','Certificado']].map(([k,n])=>`<button class="${V.tab==k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('')}</div>`;
+const pbar=p=>`<div class="pb"><i style="width:${p}%"></i></div>`;
+const upBtn=(p,kind,id)=>{const v=kind=='video';return `<label class="sm">📁 Enviar ${v?'vídeo':'imagem'}<input type="file" hidden accept="${v?'video':'image'}/*" data-up="${p}" data-id="${id||''}"></label>`};
+const closeBtn=`<button class="pri" style="padding:5px 12px" data-a="ebx">✓ Concluir edição</button>`;
+
+function main(){
+ if(V.tab=='prog')return head()+tabs()+progTab();
+ if(V.tab=='cert')return head()+tabs()+certTab();
+ return V.m==null?head()+tabs()+home():head()+tabs()+modView();
+}
+const head=()=>`<div class="crumb"><a data-a="home">Início</a> / Cursos / DCAP</div><h1>${E('title',S.title,'span')}</h1>`;
+
+function home(){
+ const eb=on('cover');
+ const b=S.banner?`<img class="banner" src="${esc(S.banner)}" alt="Banner do curso">`:`<div class="hero">TRILHA DE CAPACITAÇÃO<br>GESTOR(A)</div>`;
+ return `<div class="card"><div class="rowh"><h3 style="margin:0 0 6px;flex:1">${E('welcomeT',S.welcomeT,'span')}</h3>${edBtn('cover')}</div>${b}
+ ${eb?`<div class="edbox"><b>Capa:</b> clique nos textos destacados (título, boas-vindas, itens iniciais) para editar. Banner: <input type="text" data-e="banner" value="${S.banner.startsWith('data:')?'':esc(S.banner)}" placeholder="./midia/imagens/banner.jpg"> ${upBtn('banner','image')} ${closeBtn}</div>`:''}
+ ${E('welcome',S.welcome)}
+ <div class="items">${S.start.map((s,i)=>`<div class="row"><span class="st ${s.done?'d':''}">${s.done?'✔':'○'}</span><span class="n">${E('start.'+i+'.t',s.t,'span')}</span>
+ ${eb?`<button class="sm" data-a="rm" data-arr="start" data-i="${i}">🗑</button>`:''}
+ <button class="done ${s.done?'on':''}" data-a="dn" data-p="start.${i}">${s.done?'✓ Done':'Marcar'}</button></div>`).join('')}
+ ${eb?`<div class="row"><button class="sm" data-a="addS">+ Item inicial</button></div>`:''}</div></div>
+ <div class="grid">${S.mods.map((m,i)=>`<div class="mc" data-a="go" data-i="${i}" data-j="0" tabindex="0"><button class="edbtn" data-a="editM" data-i="${i}">✎ Editar</button><div class="cov" style="background:linear-gradient(135deg,${GR[i%7]})">${m.img?`<img src="${esc(m.img)}" alt="">`:m.icon}</div>
+ <div class="tx"><b>${esc(m.t)}</b>${pbar(pr(m.lessons))}<div class="pt">${pr(m.lessons)}% concluído · ${m.lessons.length} atividades</div></div></div>`).join('')}</div>
+ <div class="edonly noprint" style="margin-bottom:18px"><button class="sm" data-a="addM">+ Novo módulo</button></div>
+ <div class="card"><h3 style="margin-top:0">Avaliação e comentários</h3>
+ <div class="stars">${[1,2,3,4,5].map(n=>`<button data-a="star" data-n="${n}" class="${S.rating>=n?'on':''}" aria-label="${n} estrelas">★</button>`).join('')}</div>
+ <textarea class="ans" id="cm" placeholder="Escreva seu comentário sobre o curso..." style="min-height:70px"></textarea>
+ <p><button class="pri" data-a="send">Enviar comentário</button></p>
+ ${S.comments.map(c=>`<div class="gl"><b>${'★'.repeat(c.r)}${'☆'.repeat(5-c.r)}</b> <small>${c.d}</small><br>${esc(c.t)}</div>`).join('')}</div>`;
+}
+
+function modView(){
+ const i=V.m,m=S.mods[i],j=Math.min(V.l,m.lessons.length-1),l=m.lessons[j],p=`mods.${i}`,k='m'+i;
+ return `<p><button class="sm" data-a="home">← Todos os módulos</button></p>
+ <div class="card"><div style="display:flex;gap:14px;align-items:center"><div class="cov" style="width:96px;height:72px;border-radius:10px;background:linear-gradient(135deg,${GR[i%7]});font-size:34px;flex:none">${m.img?`<img src="${esc(m.img)}" alt="" style="border-radius:10px">`:m.icon}</div>
+ <div style="flex:1"><div class="rowh"><h2 style="margin:0;flex:1">${E(p+'.t',m.t,'span','',k)}</h2>${edBtn(k)}</div>${E(p+'.intro',m.intro,'div','',k)}</div></div>
+ ${on(k)?`<div class="edbox">Ícone: <input type="text" style="min-width:60px;flex:0 0 70px" data-e="${p}.icon" value="${esc(m.icon)}"> Imagem de capa: <input type="text" data-e="${p}.img" value="${m.img.startsWith('data:')?'':esc(m.img)}" placeholder="./midia/imagens/modulo.jpg"> ${upBtn(p+'.img','image')}
+ <button data-a="mv" data-arr="mods" data-i="${i}" data-d="-1">← Mover</button><button data-a="mv" data-arr="mods" data-i="${i}" data-d="1">Mover →</button><button data-a="rm" data-arr="mods" data-i="${i}">🗑 Excluir módulo</button> ${closeBtn}</div>`:''}</div>
+ <div class="lay"><div class="ll">${m.lessons.map((x,kk)=>`<button class="${kk==j?'cur':''}" data-a="go" data-i="${i}" data-j="${kk}"><span class="st ${x.done?'d':''}">${x.done?'✔':'○'}</span><span>${esc(x.t)}</span></button>`).join('')}
+ <button class="edonly sm" data-a="addL" data-i="${i}">+ Nova aula/atividade</button></div>
+ <div class="card">${l?lesson(l,`${p}.lessons.${j}`,i,j):'<div class="ph">Nenhuma atividade neste módulo. Ative o Modo Edição para adicionar.</div>'}</div></div>`;
+}
+
+function lesson(l,p,mi,j){
+ const K2=`l${mi}.${j}`,e=(pp,v,tag,cls)=>E(pp,v,tag,cls||'',K2);
+ const T={texto:'Texto',video:'Vídeo',imagem:'Imagem',glossario:'Glossário',checklist:'Checklist',cenario:'Cenário',comprovante:'Comprovantes',caso:'Estudo de caso'};
+ let h=`<div class="row" style="border:0"><h3 class="n" style="margin:0">${e(p+'.t',l.t,'span')}</h3>${edBtn(K2)}<button class="done ${l.done?'on':''}" data-a="dn" data-p="${p}">${l.done?'✓ Done':'Marcar como concluído'}</button></div>`;
+ if(on(K2))h+=`<div class="edbox"><b>Aula:</b> clique no título e no texto destacados para editar. Tipo: <select data-sel="${p}.type">${Object.entries(T).map(([k,v])=>`<option value="${k}" ${l.type==k?'selected':''}>${v}</option>`).join('')}</select>
+ <button data-a="mv" data-arr="mods.${mi}.lessons" data-i="${j}" data-d="-1">↑</button><button data-a="mv" data-arr="mods.${mi}.lessons" data-i="${j}" data-d="1">↓</button><button data-a="rm" data-arr="mods.${mi}.lessons" data-i="${j}">🗑 Excluir</button>
+ ${['video','imagem'].includes(l.type)?`<input type="text" data-e="${p}.src" value="${l.src.startsWith('data:')?'':esc(l.src)}" placeholder="${l.type=='video'?'./midia/videos/aula1.mp4':'./midia/imagens/figura.jpg'}">${upBtn(p+'.src',l.type,l.id)}<small>Vídeo enviado fica só nesta sessão; para publicar, coloque o arquivo em ./midia/videos/ e informe o caminho. Imagens enviadas são embutidas no curso.</small>`:''}
+ ${['glossario','checklist','cenario'].includes(l.type)?`<small>Um item por linha. ${l.type=='glossario'?'Formato: termo|definição':l.type=='cenario'?'Opções; comece a melhor com *':''}</small><textarea data-e="${p}.items">${esc(l.items)}</textarea>`:''}
+ ${closeBtn}</div>`;
+ const lines=l.items.split('\n').filter(Boolean);
+ if(l.type=='video'){const s=blobs[l.id]||l.src;h+=s?`<video controls preload="metadata" src="${esc(s)}"></video>`:`<div class="ph">🎬 Nenhum vídeo ainda. No Modo Edição, clique em ✎ Editar e informe o caminho em ./midia/videos/ ou envie um arquivo.</div>`}
+ if(l.type=='imagem'){h+=l.src?`<img class="im2" src="${esc(l.src)}" alt="${esc(l.t)}">`:`<div class="ph">🖼 Nenhuma imagem ainda.</div>`}
+ h+=e(p+'.text',l.text);
+ if(l.type=='glossario')h+=`<input class="sb" id="gq" placeholder="🔎 Buscar termo..."><div id="gl">${lines.sort((a,b)=>a.localeCompare(b)).map(x=>{const[a,...b]=x.split('|');return `<div class="gl"><b>${esc(a)}</b><br>${esc(b.join('|'))}</div>`}).join('')}</div>`;
+ if(l.type=='checklist'){l.chk=l.chk||[];h+=lines.map((x,k)=>`<label class="ck"><input type="checkbox" data-chk="${p}" data-k="${k}" ${l.chk[k]?'checked':''}>${esc(x)}</label>`).join('')}
+ if(l.type=='cenario'){h+=lines.map((x,k)=>{const ok=x[0]=='*',pk=l.pick;return `<button class="opt ${pk==null?'':ok?'ok':pk==k?'no':''}" data-a="pick" data-p="${p}" data-k="${k}">${esc(ok?x.slice(1):x)}</button>`}).join('');
+  if(l.pick!=null)h+=`<p><b>${lines[l.pick]?.[0]=='*'?'✔ Boa escolha! Essa é a abordagem recomendada.':'Reflita: a opção em verde é a abordagem recomendada.'}</b> <button class="sm" data-a="retry" data-p="${p}">Tentar de novo</button></p>`}
+ if(l.type=='caso')h+=`<textarea class="ans" id="ans" placeholder="Escreva sua resposta...">${esc(l.ans||'')}</textarea><p><button class="pri" data-a="ans" data-p="${p}">Salvar resposta</button></p>`;
+ if(l.type=='comprovante'){l.proofs=l.proofs||[];h+=`<p><label class="pri" style="display:inline-block;cursor:pointer">📎 Anexar comprovante<input type="file" hidden data-proof="${p}"></label></p>`+l.proofs.map((x,k)=>`<div class="gl">📄 ${esc(x.n)} <small>${x.d}</small> <button class="sm" data-a="rmp" data-p="${p}" data-k="${k}">remover</button></div>`).join('')}
+ return h;
+}
+
+function progTab(){
+ return `<div class="card"><h3 style="margin-top:0">Progresso geral: ${total()}%</h3>${pbar(total())}<table style="margin-top:12px"><tr><th>Módulo</th><th>Atividades</th><th style="width:30%">Progresso</th></tr>
+ ${S.mods.map(m=>`<tr><td>${m.icon} ${esc(m.t)}</td><td>${m.lessons.filter(l=>l.done).length}/${m.lessons.length}</td><td>${pbar(pr(m.lessons))}</td></tr>`).join('')}</table></div>`;
+}
+function certTab(){
+ const ok=total()==100,d=new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+ return `<div class="card"><p class="noprint">${ok?'🎉 Você concluiu 100% da trilha. Digite seu nome para emitir o certificado.':`🔒 O certificado será liberado ao atingir 100% de conclusão (atual: ${total()}%).`}</p>
+ <p class="noprint">Carga horária (horas): <input type="text" data-e="hours" value="${esc(S.hours)}" style="width:70px;padding:5px;border:1px solid var(--b);border-radius:6px"></p>
+ <div class="cert" style="${ok?'':'filter:grayscale(1);opacity:.5'}"><h2>Certificado de Conclusão</h2><div>Certificamos que</div>
+ <input data-e="user" value="${esc(S.user)}" placeholder="Seu nome completo" aria-label="Nome"><br><br>
+ <div>concluiu a <b>${esc(S.title)}</b><br>com carga horária de <b>${esc(S.hours)} horas</b>,<br>em ${d}.</div><p style="margin-top:34px;color:var(--m)">DCAP | Ensino a Distância</p></div>
+ <p class="noprint">${ok?'<button class="pri" data-a="print">🖨 Imprimir / salvar em PDF</button>':''}</p></div>`;
+}
+
+/* ---------- Ações ---------- */
+function mvArr(arr,i,d){const a=get(arr),j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];
+ if(arr=='mods'){if(V.m==i)V.m=j;if(EB=='m'+i)EB='m'+j}
+ else{if(V.l==i)V.l=j;if(EB==`l${V.m}.${i}`)EB=`l${V.m}.${j}`}}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,d=t.dataset;
+ if(e.target.closest('input,select,textarea,[contenteditable]')&&a!='go')return;
+ if(a=='side')SIDE=!SIDE;
+ else if(a=='home'){V={tab:'curso',m:null,l:0};EB=null}
+ else if(a=='course'){V={tab:'curso',m:V.m??0,l:V.l||0};EB=null}
+ else if(a=='tab'){V.tab=d.v;EB=null;if(d.v!='curso')V.m=null}
+ else if(a=='edit'){EDIT=!EDIT;if(!EDIT){EB=null;ALL=false}}
+ else if(a=='all'){ALL=!ALL;EB=null}
+ else if(a=='eb')EB=(EB===d.b&&!ALL)?null:d.b;
+ else if(a=='ebx'){EB=null;ALL=false}
+ else if(a=='editM'){V={tab:'curso',m:+d.i,l:0};OPEN[d.i]=true;EB='m'+d.i;ALL=false}
+ else if(a=='tog')OPEN[d.i]=!(OPEN[d.i]||V.m==d.i);
+ else if(a=='go'){V={tab:'curso',m:+d.i,l:+d.j};OPEN[d.i]=true;EB=null}
+ else if(a=='dn'){set(d.p+'.done',!get(d.p+'.done'));save()}
+ else if(a=='star'){S.rating=+d.n;save()}
+ else if(a=='send'){const v=$('#cm').value.trim();if(v&&S.rating){S.comments.unshift({r:S.rating,t:v,d:new Date().toLocaleDateString('pt-BR')});save()}else{say('Escolha as estrelas e escreva um comentário.');return}}
+ else if(a=='pick'){const l=get(d.p);l.pick=+d.k;l.done=l.items.split('\n').filter(Boolean)[d.k]?.[0]=='*'||l.done;save()}
+ else if(a=='retry'){get(d.p).pick=null;save()}
+ else if(a=='ans'){const l=get(d.p);l.ans=$('#ans').value;l.done=!!l.ans.trim();save()}
+ else if(a=='rmp'){get(d.p).proofs.splice(+d.k,1);save()}
+ else if(a=='addS'){S.start.push({t:'Novo item',done:false});save()}
+ else if(a=='addM'){S.mods.push({icon:'📘',t:'Módulo '+(S.mods.length+1)+' | Novo módulo',img:'',intro:'Descrição do módulo.',lessons:[L('Nova aula','texto','Conteúdo da aula.')]});V={tab:'curso',m:S.mods.length-1,l:0};EB='m'+V.m;ALL=false;save()}
+ else if(a=='addL'){const m=S.mods[d.i];m.lessons.push(L('Nova aula','video','Descrição da aula.'));V.l=m.lessons.length-1;EB=`l${d.i}.${V.l}`;ALL=false;save()}
+ else if(a=='rm'){const arr=d.arr,i=+d.i;ask('Excluir este item?',()=>{get(arr).splice(i,1);EB=null;if(arr=='mods')V={tab:'curso',m:null,l:0};else if(arr!='start')V.l=0;save();render()});return}
+ else if(a=='mv'){mvArr(d.arr,+d.i,+d.d);save()}
+ else if(a=='export'){exportJSON();return}
+ else if(a=='html'){publishHTML();return}
+ else if(a=='print'){window.print();return}
+ else if(a=='reset'){ask('Apagar tudo e restaurar o curso padrão?',()=>{S=def();if(EMB)S.ver=EMB.ver;save();V={tab:'curso',m:null,l:0};EB=null;render()});return}
+ render();
+});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.classList.contains('mc'))e.target.click()});
+document.addEventListener('focusout',e=>{const el=e.target.closest('[data-e]');if(!el)return;
+ set(el.dataset.e,el.isContentEditable?el.innerText.replace(/\n$/,''):el.value);save();
+ if(el.dataset.e=='banner'||/\.(src|img|icon)$/.test(el.dataset.e))render()});
+document.addEventListener('input',e=>{if(e.target.id=='gq'){const q=e.target.value.toLowerCase();document.querySelectorAll('#gl .gl').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'':'none')}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.sel){set(t.dataset.sel,t.value);save();render()}
+ else if(t.dataset.chk){const l=get(t.dataset.chk);l.chk[+t.dataset.k]=t.checked;const n=l.items.split('\n').filter(Boolean).length;l.done=l.chk.filter(Boolean).length>=n;save();render()}
+ else if(t.dataset.up&&t.files[0]){const f=t.files[0],p=t.dataset.up;
+  if(f.type.startsWith('video/')){blobs[t.dataset.id]=URL.createObjectURL(f);say('Vídeo carregado só nesta sessão. Para publicar, coloque o arquivo em ./midia/videos/ e informe o caminho.',7000);render()}
+  else{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1100/im.width),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(p,c.toDataURL('image/jpeg',.82));save();render()};im.onerror=()=>say('Não foi possível ler essa imagem.');im.src=r.result};r.readAsDataURL(f)}}
+ else if(t.dataset.proof&&t.files[0]){const l=get(t.dataset.proof);l.proofs.push({n:t.files[0].name,d:new Date().toLocaleDateString('pt-BR')});l.done=true;save();render()}
+ else if(t.dataset.imp!==undefined&&t.files[0]){const f=t.files[0],r=new FileReader();
+  r.onload=()=>{let o;try{o=JSON.parse(r.result);if(!o||!Array.isArray(o.mods))throw 0}catch(x){say('Arquivo .json inválido.');return}
+   ask('Substituir o curso atual pelo conteúdo do arquivo importado?',()=>{S=norm(o);S.ver=EMB?EMB.ver:o.ver;blobs={};EB=null;save();V={tab:'curso',m:null,l:0};render();say('Curso importado.')})};
+  r.onerror=()=>say('Não foi possível ler o arquivo.');r.readAsText(f);t.value=''}
+});
+render();
+</script>
+</body>
+</html>
